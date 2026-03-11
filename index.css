@@ -1,0 +1,50 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+}
+
+#container {
+    width: 70%;
+    height: auto;
+    padding: 10px;
+}
+
+.todo-entries {
+    display: flex;
+    justify-content: space-between;
+}
+
+.list-items {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 20px;
+}
+
+.list-items li {
+    list-style: none;
+}
+
+/* adding colors */
+.add-button {
+    background-color: green;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-weight: bold;
+}
+
+.clear-button {
+    background-color: red;
+    color: white;
+}
+
+.remove-button {
+    background-color: orange;
+    color: white;
+}
