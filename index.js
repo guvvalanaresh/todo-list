@@ -9,21 +9,34 @@ const listItems = document.getElementById('listItems');
 
 // Function for adding tasks
 function addTask() {
+
     const taskContainer = document.createElement('div');
     taskContainer.classList.add('task-container');
 
     const li = document.createElement('li');
     li.textContent = inputValue.value;
-    const btn = document.createElement('button');
-    btn.textContent = 'REMOVE';
+    const removeBtn = document.createElement('button');
+    removeBtn.textContent = 'REMOVE';
     // adding required class to the button
-    btn.classList.add('remove-button');
+    removeBtn.classList.add('remove-button');
 
+    // here i am adding created HTML elements to the parent element
     taskContainer.appendChild(li);
-    taskContainer.appendChild(btn);
+    taskContainer.appendChild(removeBtn);
     listItems.appendChild(taskContainer);
 
     // console.log(listItems);
+
+    // clearing the input field after adding the task
+    inputValue.value = '';
+
+    // Function to remove the task
+    function removeTask() {
+        taskContainer.style.display = 'none';
+    }
+
+    // here it removes the task when the user clicks on the remove button
+    removeBtn.addEventListener('click', removeTask);
 }
 
 // adding task when add button is clicked
