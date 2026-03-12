@@ -39,5 +39,15 @@ function addTask() {
     removeBtn.addEventListener('click', removeTask);
 }
 
+function clearAllTasks() {
+    listItems.innerHTML = '';
+}
+
+// adding task Event Listener
+// TODO: Checking if the input field is empty or not, if it is empty then the add button will be disabled otherwise it will be enabled
+
 // adding task when add button is clicked
 addButton.addEventListener('click', addTask);
+
+// clearing all tasks when clear button is clicked
+clearButton.addEventListener('click', clearAllTasks);
