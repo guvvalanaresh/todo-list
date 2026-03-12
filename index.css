@@ -27,16 +27,23 @@ body {
 
 .list-items {
     display: flex;
+    flex-direction: column;
+    margin-top: 30px;
+    gap: 15px;
+}
+
+.task-container {
+    display: flex;
     justify-content: space-between;
     align-items: center;
-    border: 1px solid black;
-    margin-top: 30px;
+    border: 1px solid rgb(216, 215, 215);
+    padding: 8px;
+    border-radius: 2px;
 }
 
 .list-items li {
     list-style: none;
     font-size: 20px;
-    padding-left: 20px;
 }
 
 /* adding colors */

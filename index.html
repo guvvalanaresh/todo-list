@@ -9,19 +9,20 @@
 <body>
     <div id="container">
         <div class="todo-entries">
-            <input type="text" placeholder="Write down your task here...">
+            <input type="text" id="userInput" placeholder="Write down your task here...">
             <div>
-                <button class="add-button">ADD</button>
-                <button class="clear-button">CLEAR ALL</button>
-                <button class="save-button">SAVE</button>
-                <button class="load-button">LOAD</button>
+                <button id="addButton" class="add-button">ADD</button>
+                <button id="clearButton" class="clear-button">CLEAR ALL</button>
+                <button id="saveButton" class="save-button">SAVE</button>
+                <button id="loadButton" class="load-button">LOAD</button>
             </div>
         </div>
         <!-- Todo list -->
-        <ul class="list-items">
-            <li>hello</li>
-            <button class="remove-button">REMOVE</button>
+        <ul id="listItems" class="list-items">
+            
         </ul>
     </div>
+
+    <script src="index.js"></script>
 </body>
 </html>
