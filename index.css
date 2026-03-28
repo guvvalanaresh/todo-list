@@ -53,21 +53,36 @@ body {
 .add-button {
     background-color: rgb(134, 249, 134);
 }
+.add-button:hover {
+    background-color: rgb(14, 221, 14);
+}
 
 .clear-button {
     background-color: rgb(244, 150, 150);
+}
+.clear-button:hover {
+    background-color: rgb(244, 100, 100);
 }
 
 .remove-button {
     background-color: rgb(248, 211, 143);
 }
+.remove-button:hover {
+    background-color: rgb(248, 211, 100);
+}
 
 .save-button {
     background-color: rgb(224, 211, 187);
 }
+.save-button:hover {
+    background-color: rgb(237, 208, 155);
+}
 
 .load-button {
     background-color: rgb(243, 129, 243);
+}
+.load-button:hover {
+    background-color: rgb(238, 34, 238);
 }
 
 .add-button, .clear-button, .remove-button, .save-button, .load-button {
@@ -75,4 +90,5 @@ body {
     padding: 10px 20px;
     font-weight: bold;
     color: black;
+    cursor: pointer;
 }

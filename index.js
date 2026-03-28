@@ -90,3 +90,6 @@ saveButton.addEventListener('click', saveTodos);
 
 // loading tasks from local storage
 loadButton.addEventListener('click', loadTodos);
+
+// Load the tasks automatically when the page finishes loading
+window.addEventListener('DOMContentLoaded', loadTodos);
