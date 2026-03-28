@@ -47,7 +47,6 @@ function addTask() {
     inputValue.value = '';
 }
 
-
 // Function for clearing all tasks
 function clearAllTasks() {
     listItems.innerHTML = '';
@@ -67,8 +66,16 @@ const saveTodos = () => {
 
 // Function for loading tasks from local storage
 const loadTodos = () => {
-    const tasks = JSON.parse(localStorage.getItem('todos'));
+    const tasks = JSON.parse(localStorage.getItem('todos')) || [];
+
+    // clearing existing tasks before loading
+    listItems.innerHTML = '';
+
+    tasks.forEach(task => {
+        createTaskElement(task);
+    });
 }
+
 // adding task Event Listener
 // TODO: Checking if the input field is empty or not, if it is empty then the add button will be disabled otherwise it will be enabled
 
@@ -80,3 +87,6 @@ clearButton.addEventListener('click', clearAllTasks);
 
 // saving tasks to local storage
 saveButton.addEventListener('click', saveTodos);
+
+// loading tasks from local storage
+loadButton.addEventListener('click', loadTodos);
