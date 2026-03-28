@@ -8,13 +8,13 @@ const loadButton = document.getElementById('loadButton');
 const listItems = document.getElementById('listItems');
 
 // Function for adding tasks
-function addTask() {
+function createTaskElement(text) {
 
     const taskContainer = document.createElement('div');
     taskContainer.classList.add('task-container');
 
     const li = document.createElement('li');
-    li.textContent = inputValue.value;
+    li.textContent = text;
     const removeBtn = document.createElement('button');
     removeBtn.textContent = 'REMOVE';
     // adding required class to the button
@@ -32,17 +32,43 @@ function addTask() {
 
     // Function to remove the task
     function removeTask() {
-        taskContainer.style.display = 'none';
+        taskContainer.remove();
     }
 
     // here it removes the task when the user clicks on the remove button
     removeBtn.addEventListener('click', removeTask);
 }
 
+function addTask() {
+    const taskText = inputValue.value.trim();
+    if (taskText !== '') {
+        createTaskElement(taskText);
+    }
+    inputValue.value = '';
+}
+
+
+// Function for clearing all tasks
 function clearAllTasks() {
     listItems.innerHTML = '';
 }
 
+// Function for saving tasks to local storage
+const saveTodos = () => {
+    const tasks = [];
+    const taskContainers = document.querySelectorAll('.task-container');
+    console.log(taskContainers);
+    taskContainers.forEach(container => {
+        const taskText = container.querySelector('li').textContent;
+        tasks.push(taskText);
+    });
+    localStorage.setItem('todos', JSON.stringify(tasks));
+}
+
+// Function for loading tasks from local storage
+const loadTodos = () => {
+    const tasks = JSON.parse(localStorage.getItem('todos'));
+}
 // adding task Event Listener
 // TODO: Checking if the input field is empty or not, if it is empty then the add button will be disabled otherwise it will be enabled
 
@@ -51,3 +77,6 @@ addButton.addEventListener('click', addTask);
 
 // clearing all tasks when clear button is clicked
 clearButton.addEventListener('click', clearAllTasks);
+
+// saving tasks to local storage
+saveButton.addEventListener('click', saveTodos);
